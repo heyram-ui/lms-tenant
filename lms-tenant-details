@@ -1,0 +1,547 @@
+PROJECT PROPOSAL AND 30-DAY DEVELOPMENT PLAN
+MULTI-TENANT WEBSITE AND LMS PLATFORM WITH DYNAMIC DRAG-AND-DROP PAGE BUILDER
+
+Project Duration: 30 Days (1 Month)
+Project Type: Full-Stack Web Application
+Development Target: Minimum Viable Product (MVP)
+
+1. PROJECT OVERVIEW
+
+The objective of this project is to develop a multi-tenant website and Learning Management System (LMS) platform that allows multiple businesses, organizations, or individual customers to create and manage their own websites using reusable templates and a dynamic drag-and-drop page builder.
+
+Each tenant will have an independent dashboard, customized branding, website configuration, and business modules.
+
+The system will use a centralized database to manage multiple tenants, templates, users, pages, and settings. Images, logos, and uploaded documents will be stored separately using cloud object storage.
+
+The main goal is to create a scalable and flexible platform where multiple tenants can use the same application infrastructure without requiring separate servers or databases.
+
+2. PROJECT OBJECTIVES
+
+The primary objectives are:
+
+Develop a multi-tenant web application.
+Implement tenant registration and authentication.
+Create a centralized template management system.
+Build a dynamic drag-and-drop page editor.
+Allow tenants to customize their website themes and layouts.
+Implement image and document uploads.
+Create tenant-specific dashboards.
+Support configurable business modules.
+Store page configurations in JSON format.
+Deploy a working development version within 30 days.
+3. PROPOSED TECHNOLOGY STACK
+
+The following technologies will be used for development.
+
+Technology	Purpose
+Next.js	Frontend development
+NestJS	Backend API development
+Neon PostgreSQL	Centralized database
+Cloudflare R2	Image and document storage
+GitHub	Source code management
+Render	Backend development hosting
+Cloudinary	Optional image optimization
+3.1 Frontend – Next.js
+
+Next.js will be used to develop the user interface.
+
+Main responsibilities:
+
+Landing pages
+Registration and login pages
+Tenant dashboard
+Template selection interface
+Drag-and-drop page editor
+Website preview
+Theme customization
+User management
+3.2 Backend – NestJS
+
+NestJS will manage the application business logic and APIs.
+
+Main responsibilities:
+
+Authentication
+Tenant registration
+User management
+Template management
+Page management
+File upload integration
+Dashboard configuration
+Business module configuration
+3.3 Database – Neon PostgreSQL
+
+Neon PostgreSQL will be used as the centralized database.
+
+It will store:
+
+Tenant information
+User accounts
+Template definitions
+Page builder JSON
+Theme configurations
+Tenant settings
+Module configurations
+File metadata
+3.4 Cloudflare R2
+
+Cloudflare R2 will be used to store:
+
+Tenant logos
+Website images
+Banners
+Uploaded documents
+PDF files
+Other media assets
+
+The actual file data will be stored in R2, while file references and metadata will be stored in PostgreSQL.
+
+4. PROPOSED SYSTEM ARCHITECTURE
+
+The architecture will consist of the following components:
+
+GitHub – Source code and version control.
+Next.js – Frontend application.
+NestJS – Backend API.
+Neon PostgreSQL – Centralized database.
+Cloudflare R2 – File and media storage.
+Architecture Flow
+
+GitHub
+
+         |
+  Neon PostgreSQL
+         |
+   Cloudflare R2
+         |
+  Images and Documents
+
+
+The frontend will communicate with the backend through APIs. The backend will manage database operations and file storage integration.
+
+5. MULTI-TENANT SYSTEM DESIGN
+
+The application will support multiple tenants using a shared infrastructure.
+
+Each tenant will have:
+
+Unique tenant ID
+Tenant name
+Registration details
+User accounts
+Selected website template
+Website pages
+Theme settings
+Uploaded media
+Dashboard configuration
+Business module settings
+
+Every tenant-owned database record must be associated with a tenant ID.
+
+The backend must validate tenant ownership and permissions for every relevant operation.
+
+This approach will prevent tenants from accessing other tenants' information.
+
+6. DATABASE DESIGN
+
+The initial database will contain the following tables.
+
+Table	Purpose
+tenants	Stores tenant information
+users	Stores user accounts
+tenant_users	Connects users with tenants and roles
+templates	Stores reusable templates
+tenant_templates	Stores assigned templates
+pages	Stores tenant website pages
+page_versions	Stores page revisions
+themes	Stores theme configurations
+tenant_settings	Stores tenant-specific settings
+media_files	Stores uploaded file references
+modules	Stores business module definitions
+tenant_modules	Stores enabled tenant modules
+Database Design Principles
+Use a centralized PostgreSQL database.
+Use unique IDs for tenants and users.
+Use tenant IDs to identify tenant-owned records.
+Store page builder configurations in JSONB columns.
+Store reusable templates separately from tenant pages.
+Maintain timestamps for important records.
+Apply database constraints and appropriate indexes.
+Implement tenant-level authorization and data isolation.
+7. TEMPLATE MANAGEMENT SYSTEM
+
+The template management system will allow the platform administrator to create and maintain reusable website templates.
+
+Expected features:
+
+Create templates
+Edit templates
+Delete templates
+List available templates
+Preview templates
+Assign templates to tenants
+Store template definitions
+Load selected templates for individual tenants
+
+Multiple templates can be stored in one centralized database.
+
+There is no requirement to create separate servers or databases for individual templates.
+
+8. DRAG-AND-DROP PAGE BUILDER
+
+The page builder is one of the main features of the project.
+
+It will allow tenants to customize their websites without manually writing code.
+
+Main Components
+Text component
+Heading component
+Image component
+Button component
+Container component
+Section component
+Video component
+Basic layout components
+Main Functionalities
+Drag and drop components.
+Add and remove components.
+Edit component properties.
+Change text and images.
+Configure colors and backgrounds.
+Change component positions.
+Save page configurations.
+Load existing pages.
+Preview the website.
+Support basic responsive layouts.
+
+Page layouts and component settings will be stored as JSONB data in PostgreSQL.
+
+9. STORAGE MANAGEMENT
+
+It is important to separate database storage from media storage.
+
+Data	Storage Location
+Template definitions	Neon PostgreSQL
+Page builder JSON	Neon PostgreSQL
+Theme configurations	Neon PostgreSQL
+Tenant settings	Neon PostgreSQL
+User information	Neon PostgreSQL
+Images and logos	Cloudflare R2
+Documents and PDFs	Cloudflare R2
+Video course content	Dedicated video storage/streaming
+Source code	GitHub
+
+This architecture reduces unnecessary database storage and keeps media files separate from application data.
+
+10. TENANT DASHBOARD
+
+Each tenant will have an individual dashboard.
+
+Dashboard features:
+
+Tenant profile
+Website management
+Template selection
+Page management
+Theme customization
+Logo management
+Media management
+User management
+Business module settings
+
+The dashboard will display information belonging to the authenticated tenant.
+
+11. BUSINESS WORKFLOW AND MODULE CONFIGURATION
+
+The platform will support configurable business modules.
+
+Initial module capabilities:
+
+Enable and disable modules.
+Configure module settings.
+Assign modules to tenants.
+Manage module permissions.
+Store tenant-specific module configurations.
+
+The first version will focus on the module configuration framework rather than implementing every possible business workflow.
+
+12. COMPLETE 30-DAY DEVELOPMENT TIMELINE
+
+The project will be developed in four weekly phases.
+
+WEEK 1 – PROJECT FOUNDATION AND AUTHENTICATION
+
+Day 1: Project Planning
+
+Finalize MVP requirements.
+Define project architecture.
+Prepare development environment.
+Create GitHub repository.
+
+Day 2: Frontend Setup
+
+Create Next.js application.
+Configure routing.
+Prepare reusable layout.
+Create initial dashboard structure.
+
+Day 3: Backend Setup
+
+Create NestJS application.
+Configure modules.
+Prepare API structure.
+Configure environment variables.
+
+Day 4: Database Integration
+
+Create Neon PostgreSQL database.
+Connect backend to database.
+Configure ORM and migrations.
+Test database connectivity.
+
+Day 5: Database Foundation
+
+Create tenants table.
+Create users table.
+Create tenant-user relationships.
+Add initial database constraints.
+
+Day 6: Authentication
+
+Implement registration.
+Implement login.
+Implement password hashing.
+Implement authentication tokens and session handling.
+
+Day 7: Tenant Management
+
+Implement tenant registration.
+Connect users with tenants.
+Implement tenant-aware authorization.
+Test authentication and tenant isolation.
+
+WEEK 1 DELIVERABLE: Working project foundation, database connection, authentication, and tenant registration.
+
+WEEK 2 – TEMPLATE MANAGEMENT AND PAGE BUILDER
+
+Day 8: Template Database
+
+Create templates table.
+Create tenant-template relationships.
+Define template JSON structure.
+
+Day 9: Template APIs
+
+Create template listing API.
+Create template creation API.
+Create template update API.
+Create template deletion API.
+
+Day 10: Template Interface
+
+Develop template listing page.
+Add template preview.
+Implement template selection.
+
+Day 11: Page Builder Foundation
+
+Design page editor interface.
+Create editor layout.
+Prepare component sidebar.
+Prepare editing canvas.
+
+Day 12: Drag-and-Drop
+
+Implement drag-and-drop functionality.
+Add basic text and heading components.
+Add image and button components.
+
+Day 13: Component Customization
+
+Implement component property editing.
+Add color and background settings.
+Add component positioning.
+Add component deletion.
+
+Day 14: Page Saving
+
+Create pages table.
+Implement JSON-based page saving.
+Implement page loading.
+Test page editing.
+
+WEEK 2 DELIVERABLE: Working template management system and basic drag-and-drop page builder.
+
+WEEK 3 – STORAGE AND TENANT DASHBOARD
+
+Day 15: Page Builder Improvements
+
+Implement page preview.
+Improve component editing.
+Implement basic responsive layouts.
+
+Day 16: Cloudflare R2 Setup
+
+Configure R2 storage.
+Configure secure upload credentials.
+Create upload integration.
+
+Day 17: Image Upload
+
+Implement image uploads.
+Implement logo uploads.
+Store file references in PostgreSQL.
+
+Day 18: Document Management
+
+Implement document uploads.
+Add PDF file support.
+Display uploaded media.
+
+Day 19: Tenant Dashboard
+
+Build tenant dashboard.
+Display tenant information.
+Add website management section.
+
+Day 20: Theme Customization
+
+Implement color customization.
+Implement typography settings.
+Implement logo and branding settings.
+
+Day 21: Tenant Settings
+
+Implement tenant settings.
+Add dashboard configuration.
+Test tenant-specific settings.
+
+WEEK 3 DELIVERABLE: Working file uploads, tenant dashboard, and basic website customization.
+
+WEEK 4 – BUSINESS MODULES, INTEGRATION AND DEPLOYMENT
+
+Day 22: Business Modules
+
+Create module management tables.
+Implement module listing.
+Implement module activation and deactivation.
+
+Day 23: Module Configuration
+
+Implement tenant-specific module settings.
+Implement module permissions.
+Test configuration changes.
+
+Day 24: Frontend and Backend Integration
+
+Connect all frontend pages with APIs.
+Integrate authentication.
+Integrate templates and page builder.
+
+Day 25: Complete Application Workflow
+
+Test tenant registration.
+Test template selection.
+Test page creation.
+Test page saving and editing.
+
+Day 26: Security Testing
+
+Test tenant isolation.
+Test authorization.
+Validate file upload permissions.
+Check API access controls.
+
+Day 27: Functional Testing
+
+Test all major features.
+Fix frontend issues.
+Fix backend issues.
+Fix database issues.
+
+Day 28: Deployment Preparation
+
+Prepare environment variables.
+Configure deployment settings.
+Prepare database migrations.
+Configure storage credentials.
+
+Day 29: Deployment
+
+Deploy Next.js frontend.
+Deploy NestJS backend.
+Connect deployed application to PostgreSQL.
+Configure Cloudflare R2.
+Test deployed application.
+
+Day 30: Final Review
+
+Perform final testing.
+Fix critical bugs.
+Prepare documentation.
+Verify MVP functionality.
+Complete development handover.
+
+WEEK 4 DELIVERABLE: Integrated and deployed MVP with the major requested features.
+
+13. PROJECT MILESTONES
+Milestone	Target Completion
+Project setup	Day 3
+Database integration	Day 5
+Authentication and tenants	Day 7
+Template management	Day 10
+Basic page builder	Day 14
+Page builder improvements	Day 15
+Cloud storage integration	Day 18
+Tenant dashboard	Day 21
+Business modules	Day 23
+Application integration	Day 25
+Testing	Day 27
+Deployment	Day 29
+Final MVP completion	Day 30
+14. EXPECTED FINAL DELIVERABLES
+
+At the end of the 30-day development period, the project is expected to contain:
+
+Next.js frontend application.
+NestJS backend application.
+Neon PostgreSQL database.
+Multi-tenant registration and authentication.
+Tenant-specific user management.
+Centralized template management.
+Drag-and-drop page builder.
+JSON-based page storage.
+Basic page preview and editing.
+Cloudflare R2 file upload integration.
+Tenant dashboard.
+Theme and branding customization.
+Configurable business modules.
+Frontend and backend integration.
+Deployed development MVP.
+Basic project documentation.
+15. DEVELOPMENT SCOPE AND ASSUMPTIONS
+
+The 30-day schedule is designed for a Minimum Viable Product rather than a complete enterprise-level platform.
+
+The following assumptions apply:
+
+Development is performed full-time.
+The core technology stack is finalized before implementation.
+The initial design is kept simple and reusable.
+Only essential page builder components are included.
+Business modules initially provide configuration capabilities.
+Video streaming and advanced course delivery are outside the initial MVP scope.
+Advanced analytics, payment integration, complex automation, and extensive reporting can be implemented in later phases.
+Testing and deployment are included in the 30-day plan.
+Production security, backups, monitoring, and scalability require additional validation before public launch.
+16. CONCLUSION
+
+The proposed multi-tenant website and LMS platform will provide a centralized and reusable application architecture.
+
+Using Next.js, NestJS, Neon PostgreSQL, Cloudflare R2, and GitHub, the platform will support multiple tenants, reusable templates, dynamic page customization, media management, and configurable business modules.
+
+The development will follow a structured 30-day schedule divided into four weekly phases.
+
+The primary objective is to deliver a working MVP within one month, with a foundation that can be extended into a larger production platform in future development phases.
+
+PROJECT TARGET: COMPLETE THE INITIAL WORKING MVP WITHIN 30 DAYS.
